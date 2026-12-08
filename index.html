@@ -1,33 +1,147 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="description" content="CELLY, mensagens individuais com leitura por voz."><title>CELLY · Conversas acessíveis</title><link rel="stylesheet" href="./style.css"><script src="./config.js" defer></script><script src="./app.js" defer></script></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+    <meta name="description" content="CELLY, mensagens individuais com leitura por voz.">
+    <title>CELLY · Conversas acessíveis</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./config.js" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
-<div id="spoken" class="sr" role="status"></div>
-<header class="top"><a href="./" class="brand" aria-label="CELLY, início"><img src="./logo.webp" alt="CELLY"></a><div class="top-actions"><button id="size" type="button" aria-pressed="false"><strong aria-hidden="true">Aa</strong><span>Texto maior</span></button><button id="contrast" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span>Alto contraste</span></button><button id="open-profile" type="button" hidden>Meu perfil</button></div></header>
-<main id="main" tabindex="-1">
-<section id="auth" class="auth">
-<div class="intro">
-<div class="voice-art" aria-hidden="true"><div class="art-orbit"></div><div class="art-note"><i></i><i></i><i></i></div><div class="art-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-<div class="intro-copy"><h1>Tecnologia para comunicar.<br>Tecnologia para incluir.</h1><p>Converse por texto e ouça suas mensagens em português.</p></div>
-</div>
-<div class="auth-panel"><div class="auth-card"><h2 id="auth-title" tabindex="-1">Entrar na CELLY</h2><p id="auth-intro">Acesse sua conta para conversar.</p>
-<form id="auth-form" novalidate>
-<div id="name-wrap" hidden><label for="name">Nome</label><input id="name" autocomplete="name" maxlength="80" aria-describedby="name-error"><small id="name-error" class="error"></small></div>
-<div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-error"><small id="email-error" class="error"></small></div>
-<div><label for="password">Senha</label><div class="password"><input id="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="password-error"><button id="show-password" type="button" aria-controls="password confirmation">Mostrar senha</button></div><small id="password-error" class="error"></small></div>
-<div id="confirm-wrap" hidden><label for="confirmation">Confirme a senha</label><input id="confirmation" type="password" autocomplete="new-password" maxlength="128" aria-describedby="confirmation-error"><small id="confirmation-error" class="error"></small></div>
-<p id="auth-error" class="error" role="alert"></p><button class="primary" id="auth-submit">Entrar</button>
-</form>
-<p id="auth-switch"><span id="switch-label">Primeira vez por aqui?</span> <a href="#cadastro" id="switch">Criar conta</a></p></div></div></section>
-<section id="chat" hidden class="workspace" aria-label="Chat">
-<div class="voice-bar" role="group" aria-label="Leitura por voz"><div class="voice-summary"><span class="wave-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><strong>Leitura por voz</strong><span id="voice-state">Desativada</span></div></div><div class="voice-actions"><button id="voice-toggle" type="button" aria-describedby="voice-state">Ativar leitura por voz</button><button id="prefs-open" type="button">Preferências de voz</button></div></div>
-<aside id="contacts-panel" aria-labelledby="contacts-title"><div class="side-head"><h1 id="contacts-title" tabindex="-1">Conversas</h1><label for="search">Buscar contatos</label><div class="search-field"><input type="search" id="search" placeholder="Digite um nome" autocomplete="off"></div></div><p id="contacts-empty" class="muted">Carregando contatos…</p><ul id="contacts" aria-label="Contatos"></ul></aside>
-<section id="thread" aria-label="Conversa">
-<div id="placeholder" class="placeholder"><div class="empty-icon" aria-hidden="true"><span>•••</span></div><h2>Abra uma conversa</h2><p>Escolha um contato para enviar ou ouvir mensagens.</p></div>
-<div id="conversation" hidden><div class="conversation-head"><button type="button" id="back-contacts">Voltar para contatos</button><div class="contact-heading"><span class="initial" id="active-initial" aria-hidden="true"></span><h2 id="contact-title" tabindex="-1"></h2></div></div><ol id="messages" aria-label="Histórico da conversa"></ol><div id="no-messages" class="muted" role="status">Envie a primeira mensagem para iniciar a conversa.</div>
-<form id="composer"><label for="draft">Digite sua mensagem</label><div class="compose-row"><textarea id="draft" rows="2" maxlength="4000" required aria-describedby="chat-error"></textarea><button class="primary" id="send">Enviar</button></div><p id="chat-error" class="error" role="alert"></p><button id="read-draft" type="button">Ouvir texto digitado</button></form></div>
-</section></section>
-<section id="profile" hidden class="profile"><div class="auth-card"><h1 id="profile-title" tabindex="-1">Meu perfil</h1><form id="profile-form"><div><label for="profile-name">Nome</label><input id="profile-name" required maxlength="80" aria-describedby="profile-name-error"><p id="profile-name-error" class="error" role="alert"></p></div><div><label for="profile-email">E-mail da conta</label><input id="profile-email" readonly></div><p id="profile-status" class="feedback" role="status"></p><p id="profile-error" class="error" role="alert"></p><button id="profile-save" class="primary">Salvar nome</button></form><div class="profile-actions"><button id="profile-back" type="button">Voltar ao chat</button><button id="logout" type="button">Sair da conta</button></div></div></section>
-</main>
-<dialog id="prefs" aria-labelledby="prefs-title"><h2 id="prefs-title">Preferências de voz</h2><label for="typing">Durante a digitação</label><select id="typing"><option value="word">Palavra por palavra</option><option value="letter">Letra por letra</option><option value="off">Desativada</option></select><label for="rate">Velocidade da voz</label><select id="rate"><option value="0.7">Lenta</option><option value="0.85">Um pouco mais lenta</option><option value="1">Normal</option><option value="1.25">Mais rápida</option></select><label class="check"><input type="checkbox" id="outgoing"> Ler mensagens enviadas</label><label class="check"><input type="checkbox" id="incoming"> Ler mensagens recebidas</label><form method="dialog"><button class="primary">Concluir</button></form></dialog>
-</body></html>
+    <a class="skip" href="#main">Pular para o conteúdo</a>
+    <div id="spoken" class="sr" role="status"></div>
+    <header class="top"><a href="./" class="brand" aria-label="CELLY, início"><img src="./logo.webp" alt="CELLY"></a>
+        <div class="top-actions"><button id="size" type="button" aria-pressed="false"><strong
+                    aria-hidden="true">Aa</strong><span>Texto maior</span></button><button id="contrast" type="button"
+                aria-pressed="false"><span aria-hidden="true">◐</span><span>Alto contraste</span></button><button
+                id="open-profile" type="button" hidden><svg class="profile-icon" aria-hidden="true" viewBox="0 0 24 24"
+                    focusable="false"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" /></svg><span>Meu perfil</span></button></div>
+    </header>
+    <main id="main" tabindex="-1">
+        <section id="auth" class="auth">
+            <div class="intro">
+                <div class="voice-art" aria-hidden="true">
+                    <div class="art-orbit"></div>
+                    <div class="art-note"><i></i><i></i><i></i></div>
+                    <div class="art-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                </div>
+                <div class="intro-copy">
+                    <h1>Tecnologia para comunicar.<br>Tecnologia para incluir.</h1>
+                    <p>Converse por texto e ouça suas mensagens em português.</p>
+                </div>
+            </div>
+            <div class="auth-panel">
+                <div class="auth-card">
+                    <h2 id="auth-title" tabindex="-1">Entrar na CELLY</h2>
+                    <p id="auth-intro">Acesse sua conta para conversar.</p>
+                    <form id="auth-form" novalidate>
+                        <div id="name-wrap" hidden><label for="name">Nome</label><input id="name" autocomplete="name"
+                                maxlength="80" aria-describedby="name-error"><small id="name-error"
+                                class="error"></small></div>
+                        <div><label for="email">E-mail</label><input id="email" type="email" autocomplete="email"
+                                maxlength="254" required aria-describedby="email-error"><small id="email-error"
+                                class="error"></small></div>
+                        <div><label for="password">Senha</label>
+                            <div class="password"><input id="password" type="password" autocomplete="current-password"
+                                    maxlength="128" required aria-describedby="password-error"><button
+                                    id="show-password" type="button" aria-controls="password confirmation">Mostrar
+                                    senha</button></div><small id="password-error" class="error"></small>
+                        </div>
+                        <div id="confirm-wrap" hidden><label for="confirmation">Confirme a senha</label><input
+                                id="confirmation" type="password" autocomplete="new-password" maxlength="128"
+                                aria-describedby="confirmation-error"><small id="confirmation-error"
+                                class="error"></small></div>
+                        <p id="auth-error" class="error" role="alert"></p><button class="primary"
+                            id="auth-submit">Entrar</button>
+                    </form>
+                    <p id="auth-switch"><span id="switch-label">Primeira vez por aqui?</span> <a href="#cadastro"
+                            id="switch">Criar conta</a></p>
+                </div>
+            </div>
+        </section>
+        <section id="chat" hidden class="workspace" aria-label="Chat">
+            <div class="voice-bar" role="group" aria-label="Leitura por voz">
+                <div class="voice-summary"><span class="wave-icon"
+                        aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    <div><strong>Leitura por voz</strong><span id="voice-state">Desativada</span></div>
+                </div>
+                <div class="voice-actions"><button id="voice-toggle" type="button" aria-describedby="voice-state">Ativar
+                        leitura por voz</button><button id="prefs-open" type="button">Preferências de voz</button></div>
+            </div>
+            <aside id="contacts-panel" aria-labelledby="contacts-title">
+                <div class="side-head">
+                    <h1 id="contacts-title" tabindex="-1">Conversas</h1><label for="search">Buscar contatos</label>
+                    <div class="search-field"><input type="search" id="search" placeholder="Digite um nome"
+                            autocomplete="off"></div>
+                </div>
+                <p id="contacts-empty" class="muted">Carregando contatos…</p>
+                <ul id="contacts" aria-label="Contatos"></ul>
+            </aside>
+            <section id="thread" aria-label="Conversa">
+                <div id="placeholder" class="placeholder">
+                    <div class="empty-icon" aria-hidden="true"><span>•••</span></div>
+                    <h2>Abra uma conversa</h2>
+                    <p>Escolha um contato para enviar ou ouvir mensagens.</p>
+                </div>
+                <div id="conversation" hidden>
+                    <div class="conversation-head"><button type="button" id="back-contacts"><svg class="back-icon"
+                                aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m15 18-6-6 6-6" /></svg>
+                                <span></span></button>
+                        <div class="contact-heading"><span class="initial" id="active-initial"
+                                aria-hidden="true"></span>
+                            <h2 id="contact-title" tabindex="-1"></h2>
+                        </div>
+                    </div>
+                    <ol id="messages" aria-label="Histórico da conversa"></ol>
+                    <div id="no-messages" class="muted" role="status">Envie a primeira mensagem para iniciar a conversa.
+                    </div>
+                    <form id="composer"><label for="draft">Digite sua mensagem</label>
+                        <div class="compose-row"><textarea id="draft" rows="2" maxlength="4000" required
+                                aria-describedby="chat-error"></textarea><button class="primary"
+                                id="send">Enviar</button></div>
+                        <p id="chat-error" class="error" role="alert"></p><button id="read-draft" type="button">Ouvir
+                            texto digitado</button>
+                    </form>
+                </div>
+            </section>
+        </section>
+        <section id="profile" hidden class="profile">
+            <div class="auth-card">
+                <h1 id="profile-title" tabindex="-1">Meu perfil</h1>
+                <form id="profile-form">
+                    <div><label for="profile-name">Nome</label><input id="profile-name" required maxlength="80"
+                            aria-describedby="profile-name-error">
+                        <p id="profile-name-error" class="error" role="alert"></p>
+                    </div>
+                    <div><label for="profile-email">E-mail da conta</label><input id="profile-email" readonly></div>
+                    <p id="profile-status" class="feedback" role="status"></p>
+                    <p id="profile-error" class="error" role="alert"></p><button id="profile-save"
+                        class="primary">Salvar nome</button>
+                </form>
+                <div class="profile-actions"><button id="profile-back" type="button"><svg class="back-icon" aria-hidden="true"
+                            viewBox="0 0 24 24" focusable="false"><path d="m15 18-6-6 6-6" /></svg><span>Voltar ao chat</span></button><button
+                        id="logout" type="button">Sair da conta</button></div>
+            </div>
+        </section>
+    </main>
+    <dialog id="prefs" aria-labelledby="prefs-title">
+        <h2 id="prefs-title">Preferências de voz</h2><label for="typing">Durante a digitação</label><select id="typing">
+            <option value="word">Palavra por palavra</option>
+            <option value="letter">Letra por letra</option>
+            <option value="off">Desativada</option>
+        </select><label for="rate">Velocidade da voz</label><select id="rate">
+            <option value="0.7">Lenta</option>
+            <option value="0.85">Um pouco mais lenta</option>
+            <option value="1">Normal</option>
+            <option value="1.25">Mais rápida</option>
+        </select><label class="check"><input type="checkbox" id="outgoing"> Ler mensagens enviadas</label><label
+            class="check"><input type="checkbox" id="incoming"> Ler mensagens recebidas</label>
+        <form method="dialog"><button class="primary">Concluir</button></form>
+    </dialog>
+</body>
+
+</html>

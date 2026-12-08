@@ -6,6 +6,7 @@ let settings = {...defaults};
 let user, peer, timer, cursor, activeView, stateRequest, readThrough, epoch = 0;
 let contacts = [], draftByPeer = new Map(), historyNodes = new Map();
 let voiceEnabled = false, previousDraft = '', authMode = 'login';
+let contactNavigationIndex = -1;
 let voiceUnavailable = !speechAvailable;
 let speechQueue = [], currentSpeech, spokenTimer, announcements = [];
 function announce(message) {
@@ -288,7 +289,10 @@ function renderContacts() {
   for (const item of old.values()) item.remove();
   if (focused instanceof HTMLButtonElement && container.contains(focused) && document.activeElement !== focused) focused.focus();
 }
-$('search').oninput = renderContacts;
+$('search').oninput = () => {
+  contactNavigationIndex = -1;
+  renderContacts();
+};
 function openConversation(id) {
   if (peer) draftByPeer.set(peer,$('draft').value);
   peer = id;
@@ -304,7 +308,8 @@ function openConversation(id) {
   $('conversation').hidden = false;
   updateContactHeading(contacts.find(contact => contact.id === id)?.name ?? 'Conversa');
   renderContacts();
-  $('contact-title').focus();
+  contactNavigationIndex = -1;
+  $('draft').focus();
   refresh();
 }
 function updateContactHeading(name) {
@@ -325,6 +330,31 @@ function closeConversation(focus=true) {
   if (focus) ([...$('contacts').children].find(item => item.dataset.id === former)?.firstElementChild ?? $('contacts-title')).focus();
 }
 $('back-contacts').onclick = () => closeConversation();
+window.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || activeView !== 'chat' || $('prefs').open) return;
+  event.preventDefault();
+  if (peer) {
+    closeConversation(false);
+    contactNavigationIndex = -1;
+    $('search').focus();
+    return;
+  }
+  const search = $('search');
+  if (document.activeElement !== search) {
+    contactNavigationIndex = -1;
+    search.focus();
+    return;
+  }
+  const buttons = [...$('contacts').querySelectorAll('button')];
+  if (!buttons.length) {
+    announce('Nenhum contato disponível.');
+    return;
+  }
+  contactNavigationIndex = (contactNavigationIndex + 1) % buttons.length;
+  const button = buttons[contactNavigationIndex];
+  button.focus();
+  speak(contacts.find(contact => contact.id === button.closest('li')?.dataset.id)?.name ?? button.textContent.trim());
+});
 const time = new Intl.DateTimeFormat('pt-BR',{hour:'2-digit',minute:'2-digit'});
 const timestamp = new Intl.DateTimeFormat('pt-BR',{dateStyle:'short',timeStyle:'short'});
 function renderHistory(history) {
@@ -420,6 +450,11 @@ $('draft').oninput = event => {
     const word = value.slice(0,index).match(/[\p{L}\p{M}\p{N}]+$/u)?.[0];
     if (word) speak(word);
   }
+};
+$('draft').onkeydown = event => {
+  if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+  event.preventDefault();
+  $('composer').requestSubmit();
 };
 $('read-draft').onclick = () => {
   if ($('draft').value.trim()) speak($('draft').value,true);
